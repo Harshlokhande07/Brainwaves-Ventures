@@ -3,13 +3,14 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion'
 import Footer from './components/layout/Footer'
 import Navbar from './components/layout/Navbar'
-import ScrollProgress from './components/motion/ScrollProgress'
 
 const Home = lazy(() => import('./pages/Home'))
 const DivisionPage = lazy(() => import('./pages/DivisionPage'))
 const About = lazy(() => import('./pages/About'))
 const Leadership = lazy(() => import('./pages/Leadership'))
 const Contact = lazy(() => import('./pages/Contact'))
+const Privacy = lazy(() => import('./pages/Privacy'))
+const Terms = lazy(() => import('./pages/Terms'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 const pageMeta: Record<string, { title: string; description: string }> = {
@@ -45,6 +46,14 @@ const pageMeta: Record<string, { title: string; description: string }> = {
     title: 'Brainwaves Social Impact',
     description: 'Explore Brainwaves Social Impact across community initiatives, sustainability and rural development.',
   },
+  '/privacy': {
+    title: 'Privacy Policy | Brainwaves Ventures',
+    description: 'Privacy Policy for Brainwaves Ventures website enquiries.',
+  },
+  '/terms': {
+    title: 'Terms of Use | Brainwaves Ventures',
+    description: 'Terms of Use for the Brainwaves Ventures website.',
+  },
   '/404': {
     title: 'Page Not Found | Brainwaves Ventures',
     description: 'The requested page could not be found.',
@@ -59,6 +68,12 @@ function RouteEffects() {
     document.title = meta.title
     document
       .querySelector('meta[name="description"]')
+      ?.setAttribute('content', meta.description)
+    document
+      .querySelector('meta[property="og:title"]')
+      ?.setAttribute('content', meta.title)
+    document
+      .querySelector('meta[property="og:description"]')
       ?.setAttribute('content', meta.description)
 
     if (location.hash) {
@@ -81,7 +96,6 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="flex min-h-screen flex-col">
-        <ScrollProgress />
         <RouteEffects />
         <a
           href="#main-content"
@@ -109,6 +123,8 @@ export default function App() {
                 <Route path="/education" element={<DivisionPage divisionRoute="/education" />} />
                 <Route path="/innovation" element={<DivisionPage divisionRoute="/innovation" />} />
                 <Route path="/social-impact" element={<DivisionPage divisionRoute="/social-impact" />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
                 <Route path="/404" element={<NotFound />} />
                 <Route path="*" element={<Navigate to="/404" replace />} />
               </Routes>

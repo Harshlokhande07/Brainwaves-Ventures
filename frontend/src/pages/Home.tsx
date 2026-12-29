@@ -1,6 +1,5 @@
 import {
   Briefcase,
-  ChevronDown,
   Compass,
   Cpu,
   GraduationCap,
@@ -292,23 +291,10 @@ export default function Home() {
             </div>
 
             {/* Slim Bottom Strip */}
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-t border-navy-950/[0.08] bg-surface/90 px-6 py-3.5 sm:px-10 lg:px-14">
+            <div className="relative z-10 flex items-center justify-between border-t border-navy-950/[0.08] bg-surface/90 px-6 py-3.5 sm:px-10 lg:px-14">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-navy-950">
                 IDEAS • INNOVATION • SEVA
               </p>
-              <a
-                href="#why-brainwaves"
-                className="group inline-flex min-h-[36px] items-center gap-1.5 text-xs font-semibold text-muted transition-colors hover:text-navy-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy-950"
-              >
-                <span>Scroll to explore</span>
-                <motion.span
-                  aria-hidden="true"
-                  animate={reduceMotion ? undefined : { y: [0, 3, 0] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                >
-                  <ChevronDown size={15} />
-                </motion.span>
-              </a>
             </div>
           </div>
         </div>

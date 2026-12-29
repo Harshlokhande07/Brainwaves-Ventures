@@ -88,9 +88,22 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-2 border-t border-white/10 pt-5 text-[13px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-5 text-[13px] text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Brainwaves Ventures. All rights reserved.</p>
-          <p>Grow with Wisdom. Lead with Purpose. Serve with Humanity.</p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              to="/privacy"
+              className="inline-flex min-h-[44px] items-center hover:text-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 lg:min-h-0"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to="/terms"
+              className="inline-flex min-h-[44px] items-center hover:text-gold-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-400 lg:min-h-0"
+            >
+              Terms of Use
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -13,6 +13,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { divisions } from '../../data/divisions'
+import ScrollProgress from '../motion/ScrollProgress'
 
 const primaryLinks = [
   { label: 'Home', to: '/' },
@@ -115,6 +116,7 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#EAF1FA] px-4 pb-2 pt-4 sm:px-6 lg:px-8">
+      <ScrollProgress />
       <nav
         className={`mx-auto flex max-w-[1280px] items-center justify-between rounded-[16px] border border-[#0B1F3A]/10 px-4 transition-all duration-300 sm:px-6 ${
           scrolled
